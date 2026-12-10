@@ -3,22 +3,16 @@
 import Link from "next/link";
 import { useState } from "react";
 
-const desktopNav = [
-  { label: "Product", href: "/#davora" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Company", href: "/#about" },
-  { label: "Blog", href: "/blog" },
-  { label: "Careers", href: "/careers" },
-];
-
 const searchIndex = [
   { label: "Home", href: "/", tag: "Page" },
-  { label: "Product — Davora", href: "/#davora", tag: "Section" },
+  { label: "Products — Davora", href: "/#products", tag: "Section" },
   { label: "Pricing", href: "/#pricing", tag: "Section" },
-  { label: "About / Leadership", href: "/#about", tag: "Section" },
+  { label: "Connectors (Coming Soon)", href: "/#connectors", tag: "Section" },
+  { label: "Company / About", href: "/#about", tag: "Section" },
+  { label: "Vision", href: "/#vision", tag: "Section" },
   { label: "Blog", href: "/blog", tag: "Page" },
   { label: "Careers", href: "/careers", tag: "Page" },
-  { label: "Contact", href: "mailto:nozibiofficial@gmail.com", tag: "Email" },
+  { label: "Contact", href: "/#contact", tag: "Section" },
   { label: "Launch Davora app", href: "https://davora.xyz", tag: "External" },
 ];
 
@@ -44,15 +38,41 @@ export default function Header() {
       <header className="header">
         <div className="header-container">
           <Link href="/" className="brand-logo" aria-label="NOZIBI Home">
-            <img src="/logo.png" alt="Nozibi" className="brand-logo-img" />
+            <img
+              src="/nozibi-mark.png"
+              alt="Nozibi"
+              className="brand-logo-img"
+            />
           </Link>
 
           <nav className="header-nav" aria-label="Primary">
-            {desktopNav.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
+            <a href="/#products">Products</a>
+            <a href="/#about">Company</a>
+
+            <div className="nav-item-dropdown">
+              <button className="nav-dropdown-trigger" type="button">
+                Resources <span className="nav-caret">▾</span>
+              </button>
+              <div className="nav-dropdown-panel">
+                <Link href="/blog">
+                  Blog
+                  <span className="nav-dropdown-sub">
+                    Notes on AI &amp; product
+                  </span>
+                </Link>
+                <a href="/#vision">
+                  Our Approach
+                  <span className="nav-dropdown-sub">Vision &amp; values</span>
+                </a>
+                <a href="/#pricing">
+                  Pricing
+                  <span className="nav-dropdown-sub">Davora plans</span>
+                </a>
+              </div>
+            </div>
+
+            <Link href="/careers">Careers</Link>
+            <a href="/#contact">Contact</a>
           </nav>
 
           <div className="header-actions">
@@ -114,7 +134,7 @@ export default function Header() {
                 <li
                   style={{
                     padding: "10px 8px",
-                    color: "rgba(255,255,255,0.4)",
+                    color: "rgba(10,10,10,0.4)",
                     fontSize: "0.9rem",
                   }}
                 >
@@ -150,7 +170,11 @@ export default function Header() {
               aria-label="NOZIBI Home"
               onClick={closeMenu}
             >
-              <img src="/logo.png" alt="Nozibi" className="brand-logo-img" />
+              <img
+                src="/nozibi-mark.png"
+                alt="Nozibi"
+                className="brand-logo-img"
+              />
             </Link>
             <button
               className="close-btn"
@@ -165,11 +189,8 @@ export default function Header() {
             <Link href="/" className="mobile-link" onClick={closeMenu}>
               Home
             </Link>
-            <a href="/#davora" className="mobile-link" onClick={closeMenu}>
-              Product
-            </a>
-            <a href="/#pricing" className="mobile-link" onClick={closeMenu}>
-              Pricing
+            <a href="/#products" className="mobile-link" onClick={closeMenu}>
+              Products
             </a>
 
             <button
@@ -192,15 +213,41 @@ export default function Header() {
                 <a href="/#about" onClick={closeMenu}>
                   Leadership
                 </a>
+                <a href="/#vision" onClick={closeMenu}>
+                  Vision
+                </a>
                 <a href="/careers" onClick={closeMenu}>
                   Careers
                 </a>
               </div>
             )}
 
-            <Link href="/blog" className="mobile-link" onClick={closeMenu}>
-              Blog
-            </Link>
+            <button
+              className="mobile-link mobile-link-expand"
+              onClick={() =>
+                setExpanded(expanded === "resources" ? null : "resources")
+              }
+              aria-expanded={expanded === "resources"}
+            >
+              Resources
+              <span className="chevron">
+                {expanded === "resources" ? "˄" : "˅"}
+              </span>
+            </button>
+            {expanded === "resources" && (
+              <div className="mobile-sub">
+                <Link href="/blog" onClick={closeMenu}>
+                  Blog
+                </Link>
+                <a href="/#pricing" onClick={closeMenu}>
+                  Pricing
+                </a>
+                <a href="/#connectors" onClick={closeMenu}>
+                  Connectors
+                </a>
+              </div>
+            )}
+
             <a
               href="mailto:nozibiofficial@gmail.com"
               className="mobile-link"

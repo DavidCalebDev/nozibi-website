@@ -30,10 +30,7 @@ export default function Careers() {
               <p>
                 If you'd like to work with us, send a short intro and your work
                 to{" "}
-                <a
-                  href="mailto:nozibiofficial@gmail.com"
-                  style={{ color: "#fff", textDecoration: "underline" }}
-                >
+                <a href="mailto:nozibiofficial@gmail.com" className="inline-link">
                   nozibiofficial@gmail.com
                 </a>
                 .
