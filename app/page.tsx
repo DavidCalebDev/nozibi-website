@@ -190,7 +190,7 @@ export default function Home() {
             <div className="showcase-wrap">
               <div className="showcase-fan">
                 <div className="showcase-phone showcase-phone-left">
-                  <img src="/davora-screens/splash.png" alt="Davora AI assistant home screen" />
+                  <img src="/davora-screens/splash.jpg" alt="Davora AI assistant home screen" />
                 </div>
                 <div className="showcase-phone showcase-phone-center">
                   <img src="/davora-screens/image-understanding.jpg" alt="Davora analyzing an uploaded image" />
